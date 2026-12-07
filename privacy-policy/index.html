@@ -34,20 +34,20 @@
       <h1 class="doc-title">소복 가계부 개인정보처리방침</h1>
       <p class="doc-subtitle">
         소복 가계부(이하 "앱")는 이용자의 개인정보와 금융 소비 기록을 가장 중요하게 생각하며,
-        모든 데이터를 외부 서버로 전송하지 않고 기기 내부에만 저장하는
+        모든 데이터를 외부 서버로 전송하지 않고 기기 내부에만 암호화하여 저장하는
         <strong>Local-First(로컬 우선)</strong> 원칙으로 설계되었습니다.
       </p>
 
       <div class="meta-list">
-        <span><strong>시행일자:</strong> 2026년 12월 4일</span>
+        <span><strong>시행일자:</strong> 2026년 12월 7일</span>
         <span><strong>앱 이름:</strong> 소복 가계부 (<code>com.sobok.budget</code>)</span>
         <span><strong>운영자(개발자):</strong> <a href="mailto:kkiyshkk0@gmail.com">kkiyshkk0@gmail.com</a></span>
       </div>
 
       <div class="callout">
         <strong>핵심 요약</strong>
-        회원가입 없음 · 외부 서버 전송 없음 · 제3자 제공 없음 · 지원 금융 앱의 결제·출금·송금 알림만
-        필터링하여 기기 내부 로컬 DB에만 저장합니다.
+        회원가입 없음 · 외부 서버 전송 없음 · 제3자 제공 없음 · 지원 금융 앱(15개 금융사/19개 패키지)의
+        결제·출금·송금·입금 알림만 선별하여 기기 내부 암호화 로컬 DB에만 저장합니다.
       </div>
 
       <h2>1. 처리하는 정보 항목 및 수집 방식</h2>
@@ -59,14 +59,14 @@
         <li>
           <strong>금융 알림 정보 (이용자가 알림 접근 권한을 허용한 경우에 한함)</strong>
           <ul>
-            <li><strong>대상:</strong> 지원 금융 앱(현재 토스 <code>viva.republica.toss</code>)에서 발생하는 결제·출금·송금 관련 알림의 제목, 본문, 수신 시각</li>
-            <li><strong>제외:</strong> 지원 금융 앱 이외의 문자, 메신저, SNS 등 타 앱 알림 및 광고성 알림은 즉시 무시하며 저장하지 않습니다.</li>
+            <li><strong>대상 (15개 지원 금융 앱군 · 19개 패키지):</strong> 토스 <code>viva.republica.toss</code>, 네이버페이 <code>com.naverfin.payapp</code>, 카카오페이 <code>com.kakaopay.app</code>, KB Pay <code>com.kbcard.cxh.appcard</code>, 신한 SOL페이 <code>com.shcard.smartpay</code>, 하나Pay <code>com.hanaskcard.paycla</code>, 우리WON카드 <code>com.wooricard.smartapp</code>, 페이북 <code>kvp.jjy.MispAndroid320</code>, 디지로카 <code>com.lcacApp</code>, NH pay <code>nh.smart.nhallonepay</code>, KB스타뱅킹 <code>com.kbstar.kbbank</code>, 신한 슈퍼SOL <code>com.shinhan.sbanking</code>·<code>com.shinhan.smartcaremgr</code>, 하나원큐 <code>com.hanabank.oqf</code>·<code>com.kebhana.hanapush</code>, 우리WON뱅킹 <code>com.wooribank.smart.npib</code>, NH올원·스마트·콕뱅크 <code>com.nonghyup.nhallonebank</code>·<code>nh.smart.banking</code>·<code>nh.smart.nhcok</code>에서 발생하는 결제·출금·송금·입금 관련 알림의 제목, 본문, 수신 시각</li>
+            <li><strong>제외 및 사전 비식별화:</strong> 지원 금융 앱 이외의 문자, 메신저, SNS 등 타 앱 알림은 알림 내용을 읽지 않고 즉시 무시합니다. 지원 금융 앱 내에서도 광고·취소·인증번호·OTP·비밀번호·보안카드·ARS 관련 알림은 저장하지 않으며, 저장되는 미분류 알림에서도 계좌번호·카드 끝자리·잔액·누적금액·마스킹된 성명 등 민감 정보는 자동으로 비식별화합니다.</li>
           </ul>
         </li>
         <li>
           <strong>가계부 기록 및 앱 설정 정보</strong>
           <ul>
-            <li>이용자가 정산·확정하거나 직접 입력한 거래 내역(금액, 사용처, 카테고리, 메모, 거래 일시), 카테고리 목록, 월별 관리 기준일, 일일 정산 알림 시각 등</li>
+            <li>이용자가 정산·확정하거나 직접 입력한 수입·지출 거래 내역(금액, 사용처, 카테고리, 메모, 거래 일시), 카테고리 목록, 월별 관리 기준일, 일일 정산 알림 시각 등</li>
           </ul>
         </li>
       </ol>
@@ -82,10 +82,10 @@
       <h2>2. 정보의 이용 목적</h2>
       <p>기기 내부에서 처리되는 정보는 다음 목적에 한하여 사용됩니다.</p>
       <ul>
-        <li>금융 앱의 결제·출금·송금 알림을 자동 인식하여 미분류 소비 내역으로 수집</li>
+        <li>지원 금융 앱의 결제·출금·송금·입금 알림을 자동 인식하여 미분류 정산 대기열로 수집</li>
         <li>이용자가 지정한 시각에 일일 소비 정산 알림 제공</li>
-        <li>카테고리별·월별 기준일별 지출 내역 집계 및 조회</li>
-        <li>이용자가 직접 요청한 경우 로컬 JSON 백업 파일 생성 및 복원</li>
+        <li>카테고리별·월별 기준일별 수입·지출 내역 집계 및 조회</li>
+        <li>이용자가 직접 요청한 경우 로컬 JSON 백업(선택적 AES-256-GCM 비밀번호 암호화 지원) 생성·복원 및 엑셀(<code>.xlsx</code>) 파일 내보내기</li>
       </ul>
       <!--
       [향후 수익화(AdMob / Google Play Billing) 도입 시 수정 포인트 - 섹션 2]
@@ -93,12 +93,13 @@
       - Play Billing 추가 시: "프리미엄(광고 제거 등) 인앱 상품 구매 확인, 구매 복원 및 구독 상태 관리" 목적 추가
       -->
 
-      <h2>3. 정보의 저장 방식 및 외부 전송 여부 (Local-First)</h2>
+      <h2>3. 정보의 저장 방식 및 보안 조치 (Local-First)</h2>
       <ul>
         <li><strong>외부 서버 미전송:</strong> 수집된 알림 내용과 가계부 내역은 개발자 서버 또는 외부 제3자 서버로 전송·저장되지 않습니다.</li>
-        <li><strong>기기 내부 저장:</strong> 모든 데이터는 이용자 기기 내부의 앱 전용 로컬 저장소(SQLite Room 데이터베이스 및 Jetpack DataStore)에만 보관됩니다.</li>
-        <li><strong>자동 클라우드 백업 비활성화:</strong> 민감한 소비 내역이 의도치 않게 클라우드에 동기화되지 않도록 Android 자동 백업(<code>allowBackup="false"</code>)을 비활성화했습니다.</li>
-        <li><strong>수동 백업 파일 관리:</strong> 이용자가 설정 화면의 [JSON 백업 내보내기] 기능을 사용해 직접 저장한 파일은 이용자가 선택한 저장소(기기 내 폴더, Google Drive 등)에 저장되며, 해당 파일의 보관 및 보안 관리는 이용자 본인의 책임 하에 이루어집니다.</li>
+        <li><strong>기기 내부 암호화 저장:</strong> 가계부 데이터베이스는 Android Keystore 기반 마스터 키로 보호되는 SQLCipher(AES-256) 암호화 로컬 DB에 보관됩니다.</li>
+        <li><strong>클라우드 백업 및 기기 간 전송 차단:</strong> 민감한 금융 기록이 의도치 않게 외부 클라우드나 타 기기로 복제되지 않도록 Android 자동 백업(<code>allowBackup="false"</code>) 및 기기 간 데이터 전송(<code>dataExtractionRules</code>)을 모두 비활성화했습니다.</li>
+        <li><strong>정산 완료 알림 원문 자동 파기:</strong> 정산이 확정되었거나 무시 처리된 알림의 원본 텍스트는 실행 취소 유예 시간 이후 자동으로 파기되며, 백업 내보내기에도 포함되지 않습니다.</li>
+        <li><strong>수동 백업 및 엑셀 내보내기 파일 관리:</strong> 이용자가 설정 화면의 [JSON 백업 내보내기] 또는 [엑셀(.xlsx) 내보내기] 기능을 사용해 직접 저장한 파일은 이용자가 선택한 저장소(기기 내 폴더, Google Drive 등)에 저장됩니다. JSON 백업 시 비밀번호 암호화(AES-256-GCM) 설정을 권장하며, 내보낸 파일의 보관 및 보안 관리는 이용자 본인의 책임 하에 이루어집니다.</li>
       </ul>
 
       <h2>4. 제3자 제공 및 처리 위탁</h2>
@@ -117,13 +118,13 @@
 
       <h2>5. 정보의 보유 기간 및 파기 방법</h2>
       <ul>
-        <li><strong>보유 기간:</strong> 이용자가 앱을 사용하는 동안 기기 내부에 보관됩니다.</li>
+        <li><strong>보유 기간:</strong> 이용자가 앱을 사용하는 동안 기기 내부에 보관됩니다. 단, 정산 확정·무시된 미분류 알림의 원문 텍스트는 단기 유예 시간 후 자동 삭제됩니다.</li>
         <li>
           <strong>파기 방법:</strong>
           <ul>
             <li>이용자는 앱 내에서 개별 거래 내역 또는 미분류 내역을 언제든지 삭제할 수 있습니다.</li>
-            <li>기기에서 앱을 삭제(제거)하거나 기기 설정에서 앱 저장공간 데이터를 삭제하면 기기 내부에 저장된 모든 가계부 데이터는 즉시 영구 파기됩니다.</li>
-            <li>단, 이용자가 수동으로 내보낸 JSON 백업 파일은 별도로 직접 삭제해야 합니다.</li>
+            <li>기기에서 앱을 삭제(제거)하거나 기기 설정에서 앱 저장공간 데이터를 삭제하면 기기 내부에 저장된 모든 가계부 데이터와 암호화 키는 즉시 영구 파기됩니다.</li>
+            <li>단, 이용자가 수동으로 내보낸 JSON 백업 파일 및 엑셀(<code>.xlsx</code>) 파일은 별도로 직접 삭제해야 합니다.</li>
           </ul>
         </li>
       </ul>
@@ -143,7 +144,7 @@
             <tr>
               <td>알림 접근 권한<br /><code>BIND_NOTIFICATION_LISTENER_SERVICE</code></td>
               <td>선택</td>
-              <td>지원 금융 앱의 결제·출금·송금 알림 자동 수집</td>
+              <td>지원 금융 앱의 결제·출금·송금·입금 알림 자동 수집</td>
             </tr>
             <tr>
               <td>알림 게시 권한<br /><code>POST_NOTIFICATIONS</code> (Android 13+)</td>
@@ -165,8 +166,8 @@
 
       <h2>7. 이용자의 권리</h2>
       <p>
-        이용자는 앱 내 기능 및 기기 설정을 통해 언제든지 본인의 데이터를 조회, 수정, 삭제, JSON 파일로
-        내보내기(백업)할 수 있으며, 알림 접근 권한을 해제하여 자동 수집을 중단할 수 있습니다.
+        이용자는 앱 내 기능 및 기기 설정을 통해 언제든지 본인의 데이터를 조회, 수정, 삭제하거나
+        JSON 백업 및 엑셀(<code>.xlsx</code>) 파일로 내보낼 수 있으며, 알림 접근 권한을 해제하여 자동 수집을 중단할 수 있습니다.
       </p>
 
       <h2>8. 아동의 개인정보 보호</h2>
