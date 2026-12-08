@@ -34,91 +34,105 @@
       <h1 class="doc-title">소복 가계부 개인정보처리방침</h1>
       <p class="doc-subtitle">
         소복 가계부(이하 "앱")는 이용자의 개인정보와 금융 소비 기록을 가장 중요하게 생각하며,
-        모든 데이터를 외부 서버로 전송하지 않고 기기 내부에만 암호화하여 저장하는
-        <strong>Local-First(로컬 우선)</strong> 원칙으로 설계되었습니다.
+        모든 금융 알림과 가계부 기록을 외부 서버로 전송하지 않고 기기 내부에만 암호화하여 저장하는
+        <strong>Local-First(로컬 우선)</strong> 원칙으로 설계되었습니다. 다만 무료 서비스 운영을 위한 배너 광고 제공 및
+        광고 제거 인앱 결제 처리를 위해 Google AdMob 및 Google Play 결제 SDK를 사용합니다.
       </p>
 
       <div class="meta-list">
-        <span><strong>시행일자:</strong> 2026년 12월 7일</span>
+        <span><strong>시행일자:</strong> 2026년 12월 8일</span>
         <span><strong>앱 이름:</strong> 소복 가계부 (<code>com.sobok.budget</code>)</span>
         <span><strong>운영자(개발자):</strong> <a href="mailto:kkiyshkk0@gmail.com">kkiyshkk0@gmail.com</a></span>
       </div>
 
       <div class="callout">
         <strong>핵심 요약</strong>
-        회원가입 없음 · 외부 서버 전송 없음 · 제3자 제공 없음 · 지원 금융 앱(15개 금융사/19개 패키지)의
+        회원가입 없음 · 금융 데이터 외부 서버 전송 없음 · 지원 금융 앱(15개 금융사/19개 패키지)의
         결제·출금·송금·입금 알림만 선별하여 기기 내부 암호화 로컬 DB에만 저장합니다.
+        무료 버전 배너 광고 및 광고 제거 결제 처리에만 Google AdMob·Google Play SDK를 사용합니다.
       </div>
 
       <h2>1. 처리하는 정보 항목 및 수집 방식</h2>
       <p>
-        앱은 별도의 회원가입이나 로그인을 요구하지 않으며, 개발자 서버로 어떠한 개인정보도 수집·전송하지 않습니다.
-        다만 핵심 기능 제공을 위해 <strong>이용자 기기 내부에서만</strong> 다음 정보를 처리합니다.
+        앱은 별도의 회원가입이나 로그인을 요구하지 않으며, 개발자 서버로 어떠한 개인정보나 금융 기록도 수집·전송하지 않습니다.
       </p>
       <ol>
         <li>
-          <strong>금융 알림 정보 (이용자가 알림 접근 권한을 허용한 경우에 한함)</strong>
+          <strong>금융 알림 정보 — 기기 내부 전용 (이용자가 알림 접근 권한을 허용한 경우에 한함)</strong>
           <ul>
             <li><strong>대상 (15개 지원 금융 앱군 · 19개 패키지):</strong> 토스 <code>viva.republica.toss</code>, 네이버페이 <code>com.naverfin.payapp</code>, 카카오페이 <code>com.kakaopay.app</code>, KB Pay <code>com.kbcard.cxh.appcard</code>, 신한 SOL페이 <code>com.shcard.smartpay</code>, 하나Pay <code>com.hanaskcard.paycla</code>, 우리WON카드 <code>com.wooricard.smartapp</code>, 페이북 <code>kvp.jjy.MispAndroid320</code>, 디지로카 <code>com.lcacApp</code>, NH pay <code>nh.smart.nhallonepay</code>, KB스타뱅킹 <code>com.kbstar.kbbank</code>, 신한 슈퍼SOL <code>com.shinhan.sbanking</code>·<code>com.shinhan.smartcaremgr</code>, 하나원큐 <code>com.hanabank.oqf</code>·<code>com.kebhana.hanapush</code>, 우리WON뱅킹 <code>com.wooribank.smart.npib</code>, NH올원·스마트·콕뱅크 <code>com.nonghyup.nhallonebank</code>·<code>nh.smart.banking</code>·<code>nh.smart.nhcok</code>에서 발생하는 결제·출금·송금·입금 관련 알림의 제목, 본문, 수신 시각</li>
             <li><strong>제외 및 사전 비식별화:</strong> 지원 금융 앱 이외의 문자, 메신저, SNS 등 타 앱 알림은 알림 내용을 읽지 않고 즉시 무시합니다. 지원 금융 앱 내에서도 광고·취소·인증번호·OTP·비밀번호·보안카드·ARS 관련 알림은 저장하지 않으며, 저장되는 미분류 알림에서도 계좌번호·카드 끝자리·잔액·누적금액·마스킹된 성명 등 민감 정보는 자동으로 비식별화합니다.</li>
           </ul>
         </li>
         <li>
-          <strong>가계부 기록 및 앱 설정 정보</strong>
+          <strong>가계부 기록 및 앱 설정 정보 — 기기 내부 전용</strong>
           <ul>
-            <li>이용자가 정산·확정하거나 직접 입력한 수입·지출 거래 내역(금액, 사용처, 카테고리, 메모, 거래 일시), 카테고리 목록, 월별 관리 기준일, 일일 정산 알림 시각 등</li>
+            <li>이용자가 정산·확정하거나 직접 입력한 수입·지출 거래 내역(금액, 사용처, 카테고리, 메모, 거래 일시), 구독 관리 항목, 카테고리 목록, 월별 관리 기준일, 일일 정산 알림 시각 등</li>
+          </ul>
+        </li>
+        <li>
+          <strong>자동 수집 정보 (Google AdMob 광고 SDK — 무료 버전 이용 시)</strong>
+          <ul>
+            <li>무료 버전의 가계부·구독 탭 하단 배너 광고 제공, 부정 클릭 방지 및 성과 측정을 위해 Google LLC의 Google Mobile Ads SDK(AdMob) 및 UMP SDK가 광고 식별자(AAID), 기기 정보(모델명, OS 버전), 대략적 위치(IP 기반), 앱 상호작용 및 진단 정보를 자동 수집·처리할 수 있습니다.</li>
+            <li>이용자는 기기의 <code>설정 &gt; Google &gt; 광고</code> 메뉴에서 광고 ID 삭제·재설정 또는 맞춤형 광고를 제한할 수 있으며, 지역 법령에 따라 동의 관리 대상인 경우 앱 내 <code>설정 &gt; 광고 개인정보 설정</code>에서 동의 상태를 언제든지 변경할 수 있습니다.</li>
+            <li>광고 제거 인앱 상품을 구매한 경우 광고가 로드·표시되지 않습니다.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>인앱 결제 상태 정보 (Google Play Billing)</strong>
+          <ul>
+            <li>광고 제거(일회성 비소비성 상품) 결제는 Google Play 결제 시스템을 통해 처리됩니다. 앱은 카드번호 등 민감한 결제 수단 정보를 직접 수집·저장하지 않으며, 구매 확인 및 복원을 위해 Google Play가 제공하는 구매 상태(광고 제거 소유 여부, 구매 토큰, 승인 상태)만 확인합니다.</li>
           </ul>
         </li>
       </ol>
-      <!--
-      [향후 수익화(AdMob / Google Play Billing) 도입 시 수정 포인트 - 섹션 1]
-      1. Google AdMob(Google Mobile Ads SDK) 추가 시:
-         - 광고 제공 및 성과 측정을 위해 Google LLC가 광고 식별자(AAID), 기기 정보(모델명, OS 버전), IP 주소, 앱 상호작용 및 진단 정보를 자동 수집·처리할 수 있음을 명시하세요.
-         - 맞춤형 광고 거부 방법(Android 설정 > Google > 광고 > 광고 ID 삭제/재설정)을 안내하세요.
-      2. Google Play Billing(인앱 결제 / 정기 구독) 추가 시:
-         - 결제는 Google Play 결제 시스템을 통해 처리되며, 앱은 카드번호 등 민감 결제 정보를 저장하지 않고 구매 상태(프리미엄/광고 제거 여부, 구매 토큰, 구독 상태 등)만 확인함을 명시하세요.
-      -->
 
       <h2>2. 정보의 이용 목적</h2>
-      <p>기기 내부에서 처리되는 정보는 다음 목적에 한하여 사용됩니다.</p>
+      <p>처리되는 정보는 다음 목적에 한하여 사용됩니다.</p>
       <ul>
         <li>지원 금융 앱의 결제·출금·송금·입금 알림을 자동 인식하여 미분류 정산 대기열로 수집</li>
         <li>이용자가 지정한 시각에 일일 소비 정산 알림 제공</li>
-        <li>카테고리별·월별 기준일별 수입·지출 내역 집계 및 조회</li>
+        <li>카테고리별·월별 기준일별 수입·지출 내역 및 구독 항목 집계·조회</li>
         <li>이용자가 직접 요청한 경우 로컬 JSON 백업(선택적 AES-256-GCM 비밀번호 암호화 지원) 생성·복원 및 엑셀(<code>.xlsx</code>) 파일 내보내기</li>
+        <li>무료 버전 서비스 운영을 위한 배너 광고 노출 및 광고 성과 측정(Google AdMob)</li>
+        <li>광고 제거 인앱 상품 구매 확인, 구매 복원 및 환불 상태 동기화(Google Play Billing)</li>
       </ul>
-      <!--
-      [향후 수익화(AdMob / Google Play Billing) 도입 시 수정 포인트 - 섹션 2]
-      - AdMob 추가 시: "무료 버전 서비스 운영을 위한 배너/전면 광고 노출 및 광고 성과 측정" 목적 추가
-      - Play Billing 추가 시: "프리미엄(광고 제거 등) 인앱 상품 구매 확인, 구매 복원 및 구독 상태 관리" 목적 추가
-      -->
 
       <h2>3. 정보의 저장 방식 및 보안 조치 (Local-First)</h2>
       <ul>
-        <li><strong>외부 서버 미전송:</strong> 수집된 알림 내용과 가계부 내역은 개발자 서버 또는 외부 제3자 서버로 전송·저장되지 않습니다.</li>
+        <li><strong>금융 데이터 외부 서버 미전송:</strong> 수집된 금융 알림 내용과 가계부 내역은 개발자 서버 또는 광고사·외부 제3자 서버로 전송·저장되지 않습니다.</li>
         <li><strong>기기 내부 암호화 저장:</strong> 가계부 데이터베이스는 Android Keystore 기반 마스터 키로 보호되는 SQLCipher(AES-256) 암호화 로컬 DB에 보관됩니다.</li>
         <li><strong>클라우드 백업 및 기기 간 전송 차단:</strong> 민감한 금융 기록이 의도치 않게 외부 클라우드나 타 기기로 복제되지 않도록 Android 자동 백업(<code>allowBackup="false"</code>) 및 기기 간 데이터 전송(<code>dataExtractionRules</code>)을 모두 비활성화했습니다.</li>
         <li><strong>정산 완료 알림 원문 자동 파기:</strong> 정산이 확정되었거나 무시 처리된 알림의 원본 텍스트는 실행 취소 유예 시간 이후 자동으로 파기되며, 백업 내보내기에도 포함되지 않습니다.</li>
         <li><strong>수동 백업 및 엑셀 내보내기 파일 관리:</strong> 이용자가 설정 화면의 [JSON 백업 내보내기] 또는 [엑셀(.xlsx) 내보내기] 기능을 사용해 직접 저장한 파일은 이용자가 선택한 저장소(기기 내 폴더, Google Drive 등)에 저장됩니다. JSON 백업 시 비밀번호 암호화(AES-256-GCM) 설정을 권장하며, 내보낸 파일의 보관 및 보안 관리는 이용자 본인의 책임 하에 이루어집니다.</li>
       </ul>
 
-      <h2>4. 제3자 제공 및 처리 위탁</h2>
-      <p>현재 앱은 이용자의 개인정보를 제3자에게 제공하거나 외부 업체에 처리를 위탁하지 않습니다.</p>
-      <!--
-      [향후 수익화(AdMob / Google Play Billing) 도입 시 수정 포인트 - 섹션 4]
-      1. Google AdMob 추가 시:
-         - 수탁/제3자 제공 대상: Google LLC (Google AdMob)
-         - 제공/수집 항목: 광고 식별자(AAID), 기기 정보, 대략적 위치(IP 기반), 앱 사용 및 충돌 진단 데이터
-         - 이용 목적: 맞춤형/비맞춤형 광고 제공, 부정 클릭 방지, 광고 성과 분석
-         - 링크: https://policies.google.com/privacy , https://policies.google.com/technologies/partner-sites
-      2. Google Play Billing 추가 시:
-         - 결제 처리 주체: Google LLC (Google Play)
-      3. Google Play Console > [앱 콘텐츠] > [데이터 보안(Data Safety)] 설문도 반드시 함께 갱신하세요.
-      -->
+      <h2>4. 제3자 제공 및 외부 SDK 연동</h2>
+      <p>
+        앱은 이용자의 금융 알림 및 가계부 데이터를 제3자에게 제공하지 않습니다.
+        다만 무료 버전의 광고 제공 및 인앱 결제 처리를 위해 아래 외부 서비스(SDK)를 연동하며,
+        해당 서비스의 데이터 처리는 각 제공사의 개인정보처리방침을 따릅니다.
+      </p>
+      <ol>
+        <li>
+          <strong>Google AdMob (Google LLC)</strong>
+          <ul>
+            <li><strong>수집·처리 항목:</strong> 광고 식별자(AAID), 기기 정보, 대략적 위치(IP 기반), 앱 상호작용 및 충돌·성능 진단 데이터</li>
+            <li><strong>이용 목적:</strong> 맞춤형·비맞춤형 배너 광고 제공, 부정 클릭 방지, 광고 성과 분석</li>
+            <li><strong>관련 정책:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 파트너 사이트/앱 데이터 사용 안내</a></li>
+          </ul>
+        </li>
+        <li>
+          <strong>Google Play 결제 (Google LLC)</strong>
+          <ul>
+            <li><strong>처리 내용:</strong> 광고 제거 인앱 상품 결제 처리, 구매 영수증/소유 상태 조회 및 환불 처리</li>
+            <li><strong>관련 정책:</strong> <a href="https://play.google.com/intl/ko_kr/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play 서비스 약관</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></li>
+          </ul>
+        </li>
+      </ol>
 
       <h2>5. 정보의 보유 기간 및 파기 방법</h2>
       <ul>
-        <li><strong>보유 기간:</strong> 이용자가 앱을 사용하는 동안 기기 내부에 보관됩니다. 단, 정산 확정·무시된 미분류 알림의 원문 텍스트는 단기 유예 시간 후 자동 삭제됩니다.</li>
+        <li><strong>보유 기간:</strong> 금융 알림 및 가계부 데이터는 이용자가 앱을 사용하는 동안 기기 내부에 보관됩니다. 단, 정산 확정·무시된 미분류 알림의 원문 텍스트는 단기 유예 시간 후 자동 삭제됩니다. 외부 SDK(Google AdMob·Google Play)가 처리하는 정보의 보유 기간은 Google 정책을 따릅니다.</li>
         <li>
           <strong>파기 방법:</strong>
           <ul>
@@ -156,6 +170,16 @@
               <td>자동</td>
               <td>기기 재부팅 후 일일 정산 리마인더 알람 재등록</td>
             </tr>
+            <tr>
+              <td>인터넷 및 네트워크 상태<br /><code>INTERNET</code> · <code>ACCESS_NETWORK_STATE</code></td>
+              <td>자동</td>
+              <td>무료 버전 배너 광고(AdMob) 로드 및 Google Play 인앱 결제 확인 (금융 데이터 전송에 사용하지 않음)</td>
+            </tr>
+            <tr>
+              <td>광고 ID<br /><code>com.google.android.gms.permission.AD_ID</code></td>
+              <td>자동</td>
+              <td>Google AdMob 배너 광고 제공 및 성과 측정</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -168,6 +192,7 @@
       <p>
         이용자는 앱 내 기능 및 기기 설정을 통해 언제든지 본인의 데이터를 조회, 수정, 삭제하거나
         JSON 백업 및 엑셀(<code>.xlsx</code>) 파일로 내보낼 수 있으며, 알림 접근 권한을 해제하여 자동 수집을 중단할 수 있습니다.
+        또한 Android 광고 설정을 통해 맞춤형 광고를 거부하거나 광고 ID를 삭제·재설정할 수 있습니다.
       </p>
 
       <h2>8. 아동의 개인정보 보호</h2>
@@ -177,7 +202,7 @@
 
       <h2>9. 개인정보처리방침의 변경</h2>
       <p>
-        법령 변경, 기능 추가(예: 향후 광고 또는 인앱 결제 도입) 등에 따라 본 방침이 변경될 수 있습니다.
+        법령 변경, 기능 추가 등에 따라 본 방침이 변경될 수 있습니다.
         중요한 변경 사항이 있을 경우 앱 내 공지 또는 본 개인정보처리방침 페이지를 통해 사전에 안내합니다.
       </p>
 
